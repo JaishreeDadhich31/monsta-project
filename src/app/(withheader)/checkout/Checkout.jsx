@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 import Cookies from 'js-cookie'
 import { useRazorpay, RazorpayOrderOptions } from "react-razorpay";
 import { useRouter } from "next/navigation";
-// import { useRouter } from "next/router";
+
 
 
 const Checkout = () => {
@@ -33,7 +33,6 @@ const Checkout = () => {
     const placeOrder = (event) => {
         console.log("PLACE ORDER CLICKED");
         event.preventDefault();
-        setOrderLoading(true);
 
         var billing_address = {
             name: event.target.billing_name.value,
@@ -59,13 +58,46 @@ const Checkout = () => {
             var shipping_address = billing_address
         }
 
+        const isValidMobileNumber = (mobileNumber) => /^\d{10}$/.test(String(mobileNumber).trim());
+        const hasCompleteAddress = (address) => (
+            address.name?.trim() &&
+            address.email?.trim() &&
+            address.mobile_number?.trim() &&
+            address.address?.trim() &&
+            address.country?.trim() &&
+            address.state?.trim() &&
+            address.city?.trim()
+        );
+
+        if (cartItems.length === 0) {
+            toast.error('Your cart is empty. Add a product before placing an order.');
+            return;
+        }
+
+        if (!hasCompleteAddress(billing_address)) {
+            toast.error('Please complete all billing address fields.');
+            return;
+        }
+
+        if (!isValidMobileNumber(event.target.mobile_number.value) || !isValidMobileNumber(billing_address.mobile_number)) {
+            toast.error('Please enter valid 10-digit mobile numbers.');
+            return;
+        }
+
+        if (showShipping && (!hasCompleteAddress(shipping_address) || !isValidMobileNumber(shipping_address.mobile_number))) {
+            toast.error('Please complete the shipping address with a valid 10-digit mobile number.');
+            return;
+        }
+
+        setOrderLoading(true);
+
         console.log("DATA SENDING", {
             name: event.target.name?.value,
             mobile_number: event.target.mobile_number?.value,
             billing_name: event.target.billing_name?.value,
         });
 
-
+        console.log(cartItems);
         axios.post(`${process.env.NEXT_PUBLIC_API_URL}checkout/place-order`, {
             name: event.target.name.value,
             mobile_number: event.target.mobile_number.value,
@@ -169,7 +201,7 @@ const Checkout = () => {
 
     };
 
-  var orderStatusChange = (payment_id, order_id) => {
+    var orderStatusChange = (payment_id, order_id) => {
         axios.post(`${process.env.NEXT_PUBLIC_API_URL}checkout/order-status`, {
             payment_id: payment_id,
             order_id: order_id,
@@ -181,15 +213,27 @@ const Checkout = () => {
             .then((result) => {
 
                 if (result.data._status) {
-                    if(result.data._payment_status){
+
+                    if (result.data._payment_status) {
+
                         toast.success(result.data._message);
-                        router.push("/thankyou")
-                    }else{
+
+                        localStorage.removeItem("cart");
+
+                        router.push("/thankyou");
+
+                    } else {
+
                         toast.error(result.data._message);
+
                     }
+
                 } else {
+
                     toast.error(result.data._message);
+
                 }
+
             })
 
             .catch((error) => {
@@ -597,21 +641,3 @@ export default Checkout;
 
 
 
-// import { FaGreaterThan } from "react-icons/fa6";
-// <div className='text-center mt-10 border-b border-gray-300 w-[84%] mx-auto pb-8'>
-//                     <p className='text-4xl font-medium text-[#242424]'>
-//                         Checkout
-//                     </p>
-
-//                     <div className='flex justify-center items-center gap-2 pt-3'>
-//                         <p className='hover:text-[#c09578]'>
-//                             Home
-//                         </p>
-
-//                         <FaGreaterThan size={10} className='mt-1' />
-
-//                         <p className='text-[#c09578]'>
-//                             Checkout
-//                         </p>
-//                     </div>
-//                 </div>

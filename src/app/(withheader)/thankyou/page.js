@@ -1,11 +1,12 @@
-'use client'
+'use client';
 
-import Link from 'next/link';
-import { FaCheckCircle } from 'react-icons/fa';
+import Link from "next/link";
+import { FaCheckCircle } from "react-icons/fa";
 
 export default function ThankYou() {
+
     return (
-        <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+        <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-10">
 
             <div className="bg-white w-full max-w-2xl rounded-2xl shadow-lg p-10 text-center">
 
@@ -27,27 +28,29 @@ export default function ThankYou() {
                 </p>
 
                 <div className="bg-green-50 border border-green-200 rounded-xl p-5 mt-8">
-                    <p className="text-green-700 font-medium">
+
+                    <p className="text-green-700 font-semibold text-lg">
                         ✓ Payment Completed Successfully
                     </p>
 
                     <p className="text-green-600 text-sm mt-2">
-                        A confirmation email and order details will be shared with you shortly.
+                        Thank you for shopping with us. You can track your order anytime from your account.
                     </p>
+
                 </div>
 
                 <div className="flex flex-col sm:flex-row justify-center gap-4 mt-10">
 
                     <Link
-                        href="/order"
-                        className="bg-[#c09578] hover:bg-[#ad8368] text-white px-8 py-3 rounded-lg transition-all duration-300"
+                        href="/my-orders"
+                        className="bg-[#c09578] hover:bg-[#ad8368] text-white px-8 py-3 rounded-lg transition-all duration-300 text-center"
                     >
                         View My Orders
                     </Link>
 
                     <Link
                         href="/"
-                        className="border border-gray-300 hover:bg-gray-100 px-8 py-3 rounded-lg transition-all duration-300"
+                        className="border border-gray-300 hover:bg-gray-100 px-8 py-3 rounded-lg transition-all duration-300 text-center"
                     >
                         Continue Shopping
                     </Link>

@@ -12,3 +12,49 @@
 .scrollbar::-webkit-scrollbar-track{
     background-color: #e5e5e5;
 }
+
+
+.slick-slider {
+  position: relative;
+}
+
+.slick-dots {
+  position: absolute !important;
+  bottom: 25px !important;
+  left: 50% !important;
+  transform: translateX(-50%);
+  width: auto !important;
+}
+
+/* White Dots */
+
+.slick-dots li button {
+  padding: 0 !important;
+  width: 7px;
+  height: 7px;
+}
+
+.slick-dots li button:before {
+  content: "" !important;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  opacity: 1 !important;
+}
+
+/* Active Dot */
+
+.slick-dots li.slick-active button:before {
+  background: #c8966d;
+}
+
+/* Dot Gap */
+
+.slick-dots li {
+  width: 7px;
+  height: 7px;
+  margin: 0 3px;
+}

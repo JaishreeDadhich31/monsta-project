@@ -3,61 +3,22 @@ import ProductCart from '../common/ProductCart'
 import { IoEarth } from "react-icons/io5";
 import { CiCircleCheck } from "react-icons/ci";
 import { IoTimeOutline } from "react-icons/io5";
+import { products } from '../../data/products'
 
 
 export default function BestSelling() {
 
-    const bestSelling = [
-        {
-            title: 'Nest Of Tables',
-            category: 'Caroline Study Tables',
-            oldPrice: '3,000',
-            newPrice: '2,500',
-            image: 'image/studytable.jpg'
-        },
-
-        {
-            title: 'Coffee Tables',
-            category: 'Evaan Coffee Tables',
-            oldPrice: '2,600',
-            newPrice: '2,300',
-            image: 'image/Coffee Table.jpg'
-        },
-
-        {
-            title: 'Shoe Racks',
-            category: 'Gloria Shoe Racks',
-            oldPrice: '3,400',
-            newPrice: '2,900',
-            image: 'image/ShoeRacks.jpg'
-        },
-
-        {
-            title: 'Bookshelves',
-            category: 'Erica Bookshelfs',
-            oldPrice: '38,000',
-            newPrice: '30,000',
-            image: 'image/Bookshelfs_brown.jpg'
-        },
-
-        {
-            title: 'Wooden Sofa Cum Bed',
-            category: 'Sapien Sofa Cum Bed',
-            oldPrice: '64,000',
-            newPrice: '54,000',
-            image: 'image/Sofa Cum Bed.jpg'
-        },
-    ]
+    const bestSelling = products.slice(0, 5)
     return (
         <>
             <div>
                 <div className='pt-9 '>
-                    <h3 className='text-[#242424] text-[25px] pl-30 font-semibold'>
+                    <h3 className='best-selling-title text-[#242424] text-[25px] pl-30 font-semibold'>
                         Bestselling Products
                     </h3>
                 </div>
 
-                <div className='w-[1120px] mx-auto flex gap-3 pt-6'>
+                <div className='best-selling-products w-[1120px] mx-auto flex gap-3 pt-6'>
                     {
                         bestSelling.map((value, index) => {
                             return <ProductCart key={index} {...value} />
@@ -67,7 +28,7 @@ export default function BestSelling() {
 
                 <div className='border border-solid border-[#ebebeb] mt-8 bg-[#F8F9F9]'>
 
-                    <div className='flex justify-center gap-25 py-25'>
+                    <div className='service-highlights flex justify-center gap-25 py-25'>
 
                         {/* First */}
                         <div className='text-center'>

@@ -1,45 +1,33 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FiPlus, FiMinus } from "react-icons/fi";
 
 export default function Accordion() {
   const [openIndex, setOpenIndex] = useState(0);
+  const [faqData, setFaqData] = useState([]);
 
-  const faqData = [
-    {
-      question:
-        "Morbi gravida, nisi id fringilla ultricies, elit lorem ipsum?",
-      answer:
-        "Donec mattis finibus elit ut tristique. Nullam tempus nunc eget arcu vulputate, eu porttitor tellus commodo. Aliquam erat volutpat. Aliquam consectetur lorem eu viverra lobortis. Morbi gravida, nisi id fringilla ultricies, elit lorem eleifend lorem",
-    },
-    {
-      question: "Aenean elit orci, efficitur quis nisl al, accumsan?",
-      answer:
-        "Donec mattis finibus elit ut tristique. Nullam tempus nunc eget arcu vulputate, eu porttitor tellus commodo. Aliquam erat volutpat. Aliquam consectetur lorem eu viverra lobortis. Morbi gravida, nisi id fringilla ultricies, elit lorem eleifend lorem",
-    },
-    {
-      question: "Aenean elit orci, efficitur quis nisl al, accumsan?",
-      answer:
-        "Donec mattis finibus elit ut tristique. Nullam tempus nunc eget arcu vulputate, eu porttitor tellus commodo. Aliquam erat volutpat. Aliquam consectetur lorem eu viverra lobortis. Morbi gravida, nisi id fringilla ultricies, elit lorem eleifend lorem",
-    },
-    {
-      question:
-        "Pellentesque habitant morbi tristique senectus et netus?",
-      answer:
-        "Donec mattis finibus elit ut tristique. Nullam tempus nunc eget arcu vulputate, eu porttitor tellus commodo. Aliquam erat volutpat. Aliquam consectetur lorem eu viverra lobortis. Morbi gravida, nisi id fringilla ultricies, elit lorem eleifend lorem",
-    },
-    {
-      question: "Nam pellentesque aliquam metus?",
-      answer:
-        "Donec mattis finibus elit ut tristique. Nullam tempus nunc eget arcu vulputate, eu porttitor tellus commodo. Aliquam erat volutpat. Aliquam consectetur lorem eu viverra lobortis. Morbi gravida, nisi id fringilla ultricies, elit lorem eleifend lorem",
-    },
-    {
-      question: "Aenean elit orci, efficitur quis nisl al?",
-      answer:
-        "Donec mattis finibus elit ut tristique. Nullam tempus nunc eget arcu vulputate, eu porttitor tellus commodo. Aliquam erat volutpat. Aliquam consectetur lorem eu viverra lobortis. Morbi gravida, nisi id fringilla ultricies, elit lorem eleifend lorem",
-    },
-  ];
+ 
+
+  useEffect(() => {
+    const websiteApiUrl = process.env.NEXT_PUBLIC_API_URL || '';
+    const adminApiUrl = websiteApiUrl.replace('/api/website/', '/api/admin/');
+
+    if (!adminApiUrl) return;
+
+    fetch(`${adminApiUrl}faq/view`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ limit: 100 }),
+    })
+      .then((response) => response.json())
+      .then((result) => {
+        setFaqData((result._data || []).filter((faq) => faq.status));
+      })
+      .catch(() => {
+        setFaqData([]);
+      });
+  }, []);
 
   const toggleAccordion = (index) => {
     setOpenIndex(openIndex === index ? null : index);

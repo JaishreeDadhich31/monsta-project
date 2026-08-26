@@ -1,5 +1,9 @@
-import "./assets/css/style.css"
 import MainLayout from "./componets/common/MainLayout";
+
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import "./assets/css/style.css";
+import "./assets/css/responsive.css";
 
 
 

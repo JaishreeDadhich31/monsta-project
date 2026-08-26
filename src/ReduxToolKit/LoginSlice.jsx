@@ -24,7 +24,8 @@ export const loginSlice = createSlice({
     },
     logout: (state, action) => {
       state.value = 0;
-      Cookies.remove('user_login');
+      Cookies.remove('user_login', { path: '/' });
+      Cookies.remove('user_id', { path: '/' });
     },
   },
 })

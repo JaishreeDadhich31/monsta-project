@@ -1,8 +1,52 @@
+'use client';
+
+import axios from 'axios';
+import Cookies from 'js-cookie';
 import Link from 'next/link';
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { FaGreaterThan } from "react-icons/fa6";
 
 export default function Order() {
+    const [orders, setOrders] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        axios.post(
+            `${process.env.NEXT_PUBLIC_API_URL}checkout/my-orders`,
+            {},
+            {
+                headers: {
+                    Authorization: `Bearer ${Cookies.get('user_login')}`,
+                },
+            }
+        )
+            .then((result) => {
+                if (result.data._status) {
+                    setOrders(result.data._data);
+                }
+            })
+            .catch((error) => {
+                console.error('Unable to load orders:', error);
+            })
+            .finally(() => {
+                setLoading(false);
+            });
+    }, []);
+
+    const getStatus = (status) => {
+        const statuses = {
+            1: 'Order Placed',
+            2: 'Confirmed',
+            3: 'In Transit',
+            4: 'Out For Delivery',
+            5: 'Delivered',
+            6: 'Cancelled',
+            7: 'Failed',
+        };
+
+        return statuses[status] || 'Pending';
+    };
+
     return (
         <>
             <div>
@@ -84,25 +128,36 @@ export default function Order() {
                                 </thead>
 
                                 <tbody>
-                                    <tr>
-                                        <td className="p-4 text-center border border-gray-300">1</td>
-                                        <td className="p-4 text-center border border-gray-300">May10,2018</td>
-                                        <td className="p-4 text-center border border-gray-300">Completed</td>
-                                        <td className="p-4 text-center border border-gray-300">Rs. 25.00 for 1 item</td>
-                                        <td className="p-4 text-center border border-gray-300 text-[#c09578] font-semibold cursor-pointer">
-                                            View
-                                        </td>
-                                    </tr>
-
-                                    <tr>
-                                        <td className="p-4 text-center border border-gray-300">2</td>
-                                        <td className="p-4 text-center border border-gray-300">May10,2018</td>
-                                        <td className="p-4 text-center border border-gray-300">Processing</td>
-                                        <td className="p-4 text-center border border-gray-300">Rs. 17.00 for 1 item</td>
-                                        <td className="p-4 text-center border border-gray-300 text-[#c09578] font-semibold cursor-pointer">
-                                            View
-                                        </td>
-                                    </tr>
+                                    {loading ? (
+                                        <tr>
+                                            <td colSpan="5" className="p-4 text-center border border-gray-300">Loading orders...</td>
+                                        </tr>
+                                    ) : orders.length === 0 ? (
+                                        <tr>
+                                            <td colSpan="5" className="p-4 text-center border border-gray-300">No orders found.</td>
+                                        </tr>
+                                    ) : (
+                                        orders.map((order, index) => (
+                                            <tr key={order._id || order.order_id}>
+                                                <td className="p-4 text-center border border-gray-300">{order.order_number || index + 1}</td>
+                                                <td className="p-4 text-center border border-gray-300">
+                                                    {order.created_at ? new Date(order.created_at).toLocaleDateString() : '-'}
+                                                </td>
+                                                <td className="p-4 text-center border border-gray-300">{getStatus(order.order_status)}</td>
+                                                <td className="p-4 text-center border border-gray-300">
+                                                    Rs. {Number(order.net_amount || 0).toLocaleString()} for {order.product_info?.length || 0} item{order.product_info?.length === 1 ? '' : 's'}
+                                                </td>
+                                                <td className="p-4 text-center border border-gray-300 text-[#c09578] font-semibold">
+                                                    <Link
+                                                        href={`/order-details?order_id=${encodeURIComponent(order.order_id)}`}
+                                                        className="hover:underline"
+                                                    >
+                                                        View
+                                                    </Link>
+                                                </td>
+                                            </tr>
+                                        ))
+                                    )}
                                 </tbody>
                             </table>
                         </div>

@@ -1,15 +1,22 @@
+import Link from 'next/link';
 import React from 'react'
 import { FaFacebookF } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa";
-import { FaTwitter } from "react-icons/fa";
 import { FaYoutube } from "react-icons/fa";
 import { FaTelegram } from "react-icons/fa";
+import { products } from '../../data/products'
 
 export default function Footer() {
+  const topRatedProducts = products.filter((product) => (
+    product.id === 'isaac-chest-of-drawer' ||
+    product.id === 'harper-l-shaped-wooden-sofa-with-drawer'
+  ))
+
   return (
     <>
-      <div className='w-full px-20 pt-10 flex gap-13'>
-        <div>
+      <footer className='w-full'>
+      <div className='mx-auto grid max-w-7xl grid-cols-1 gap-9 px-4 pt-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8'>
+        <div className='max-w-sm'>
           <h5 className='pb-5 font-bold text-[20px]'> Contact Us</h5>
           <ul className='text-gray-600'>
             <li className='pb-2'>
@@ -25,12 +32,19 @@ export default function Footer() {
             </li>
           </ul>
 
-          <div className='flex gap-5 pt-5'>
-            <FaFacebookF className='text-[25px]'/>
-            <FaInstagram className='text-[25px]'/>
-            <FaTwitter className='text-[25px]'/>
-            <FaYoutube className='text-[25px]'/>
-            <FaTelegram className='text-[25px]'/>
+          <div className='flex gap-5 pt-5' aria-label='Follow us on social media'>
+            <a href='https://www.facebook.com/' target='_blank'  aria-label='Facebook' className='hover:text-[#c89a74] transition-colors duration-300'>
+              <FaFacebookF className='text-[25px]' />
+            </a>
+            <a href='https://www.instagram.com/' target='_blank' aria-label='Instagram' className='hover:text-[#c89a74] transition-colors duration-300'>
+              <FaInstagram className='text-[25px]' />
+            </a>
+            <a href='https://www.youtube.com/' target='_blank'  aria-label='YouTube' className='hover:text-[#c89a74] transition-colors duration-300'>
+              <FaYoutube className='text-[25px]' />
+            </a>
+            <a href='https://telegram.org/' target='_blank' aria-label='Telegram' className='hover:text-[#c89a74] transition-colors duration-300'>
+              <FaTelegram className='text-[25px]' />
+            </a>
           </div>
 
         </div>
@@ -38,14 +52,29 @@ export default function Footer() {
         <div>
           <h5 className='text-[20px] font-bold pb-5'>Information</h5>
           <ul className='text-gray-600'>
-            <li className='pb-2'>
-              <a href='#' >About Us</a>
+            <li className="pb-2">
+              <Link
+                href="/about-us"
+                className="hover:text-[#c89a74] transition-colors duration-300"
+              >
+                About Us
+              </Link>
             </li>
             <li className='pb-2'>
-              <a href='#'>Contact Us</a>
+              <Link
+                href="/about-us"
+                className="hover:text-[#c89a74] transition-colors duration-300"
+              >
+                Contact Us
+              </Link>
             </li>
             <li className='pb-2'>
-              <a href='#'>Frequently Questions</a>
+              <Link
+                href="/about-us"
+                className="hover:text-[#c89a74] transition-colors duration-300"
+              >
+                Frequently Questions
+              </Link>
             </li>
           </ul>
         </div>
@@ -53,18 +82,42 @@ export default function Footer() {
         <div>
           <h5 className='text-[20px] font-bold pb-5'>My Account</h5>
           <ul className='text-gray-600'>
-            <li className='pb-2'>
-              <a href='#' >My Dashboard</a>
-            </li>
-            <li className='pb-2'>
-              <a href='#'>Wishlist</a>
-            </li>
-            <li className='pb-2'>
-              <a href='#'>Cart</a>
-            </li>
-            <li className='pb-2'>
-              <a href='#'>Checkout</a>
-            </li>
+            <Link
+              href="/my-dashboard"
+              className="hover:text-[#c89a74] transition-colors duration-300"
+            >
+              <li className='pb-2'>
+                My Dashboard
+              </li>
+            </Link>
+
+            <Link
+              href="/wishlist"
+              className="hover:text-[#c89a74] transition-colors duration-300"
+            >
+              <li className='pb-2'>
+                Wishlist
+              </li>
+            </Link>
+
+            <Link
+              href="/cart"
+              className="hover:text-[#c89a74] transition-colors duration-300"
+            >
+              <li className='pb-2'>
+                Cart
+              </li>
+            </Link>
+
+            <Link
+              href="/checkout"
+              className="hover:text-[#c89a74] transition-colors duration-300"
+            >
+              <li className='pb-2'>
+                Checkout
+              </li>
+            </Link>
+
           </ul>
         </div>
 
@@ -72,48 +125,52 @@ export default function Footer() {
           <h5 className='text-[20px] font-bold pb-5'>
             Top Rated Products
           </h5>
-          <div className='flex gap-3 text-gray-600 border-b border-gray-500 pb-4'>
-            <div>
-              <img src='/image/footerimg.jpg' className='w-[100px]'/>
-            </div>
-        
-            <div>
-              <p className='pb-1'>Chest Of Drawers</p>
-              <p className='pb-1'>Isaac Chest of Drawer</p>
-              <p>Rs 25,000</p>
-            </div>
-          </div>
+          {topRatedProducts.map((product, index) => (
+            <Link
+              key={product.id}
+              href={`/product/${product.id}`}
+              className={`flex gap-3 text-gray-600 hover:text-[#c89a74] transition-colors duration-300 ${
+                index === 0
+                  ? 'border-b border-gray-500 pb-4'
+                  : 'pb-4 pt-4'
+              }`}
+            >
+              <img
+                src={product.image}
+                alt={product.category}
+                className='w-[100px] h-[70px] object-cover'
+              />
 
-         
-          <div className='flex gap-3 text-gray-600 pb-4 pt-4'>
-            <div>
-              <img src='/image/footerimg.jpg' className='w-[100px]'/>
-            </div>
-        
-            <div>
-              <p className='pb-1'>L Shape Sofa</p>
-              <p className='pb-1'>Harper L Shaped Wooden Sofa with Drawer</p>
-              <p>Rs 76,000</p>
-            </div>
-          </div>
+              <div>
+                <p className='pb-1'>{product.title}</p>
+                <p className='pb-1'>{product.category}</p>
+                <p>Rs {product.newPrice}</p>
+              </div>
+            </Link>
+          ))}
         </div>
-      </div>  
+      </div>
 
-        <div className='p-5 border-t border-gray-500 flex justify-center gap-5 text-gray-600 border-b  border-gray-500 mb-5 mt-5'>
-          <a href='#'>Home</a>
-          <a href='#'>Online Store</a>
-          <a href='#'>Privacy Policy</a>
-          <a href='#'>Terms Of Use</a>
+      <div className='mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 border-y border-gray-500 p-5 text-sm text-gray-600'>
+         <Link
+              href="/"
+              className="hover:text-[#c89a74] transition-colors duration-300"
+          >Home
+          </Link>
+        <Link href="/online-store" className="hover:text-[#c89a74] transition-colors duration-300">Online Store</Link>
+        <Link href="/privacy-policy" className="hover:text-[#c89a74] transition-colors duration-300">Privacy Policy</Link>
+        <Link href="/termsofuse" className="hover:text-[#c89a74] transition-colors duration-300">Terms Of Use</Link>
+      </div>
+
+      <div className='mx-auto max-w-7xl px-4 pt-5 text-center sm:px-6'>
+        <p className='pb-5 text-sm sm:text-base'>
+          All Rights Reserved By Furniture | © 2026
+        </p>
+        <div className='pb-10'>
+          <img src='/image/footer2.png' alt='Payment methods' className='mx-auto max-w-full' />
         </div>
-      
-        <div className='pt-5 m-auto'>
-          <p className='pb-5 text-md'>
-            All Rights Reserved By Furniture | © 2026
-          </p>
-          <div className='pl-10 pb-10'>
-            <img src='/image/footer2.png'></img>
-          </div>
-        </div>
+      </div>
+      </footer>
     </>
   )
 }

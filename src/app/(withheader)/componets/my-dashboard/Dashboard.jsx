@@ -18,7 +18,8 @@ export default function Dashboard() {
     const logoutUser = () =>{
         dispatch(logout());
         toast.success('Logout Succesfully');
-        router.push('/')
+        router.replace('/')
+        router.refresh()
     }
 
 
@@ -74,11 +75,9 @@ export default function Dashboard() {
                             </div>
                         </Link>
 
-                        <Link href={'/'}>
-                            <div className="bg-[#222] text-white font-semibold px-4 py-3 rounded hover:bg-[#c89b7d] cursor-pointer " onClick={() =>logoutUser()}>
-                                Logout
-                            </div>
-                        </Link>
+                        <button type='button' className="w-full bg-[#222] text-left text-white font-semibold px-4 py-3 rounded hover:bg-[#c89b7d] cursor-pointer" onClick={logoutUser}>
+                            Logout
+                        </button>
 
                     </div>
 
