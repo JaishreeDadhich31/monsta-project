@@ -5,6 +5,7 @@ import Cookies from "js-cookie";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FaBoxOpen, FaCalendarAlt, FaShoppingBag, FaRupeeSign } from "react-icons/fa";
+import { getBackendImageUrl, getBackendOrigin } from '@/utils/backendImageUrl';
 
 export default function MyOrders() {
 
@@ -148,9 +149,7 @@ export default function MyOrders() {
                                                 <div className="flex gap-5 items-center">
 
                                                     <img
-                                                        src={product?.image?.startsWith('http')
-                                                            ? product.image
-                                                            : `https://monsta-backend-kn4h.onrender.com/uploads/products/${product?.image}`}
+                                                        src={getBackendImageUrl(product?.image, `${getBackendOrigin()}/uploads/products`)}
                                                         alt={product?.title}
                                                         className="w-28 h-28 object-cover rounded-lg border"
                                                     />

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import { FaGreaterThan } from "react-icons/fa6";
 import CustomerSays from '../componets/home/CustomerSays';
+import { getBackendImageUrl, getBackendOrigin, normalizeBackendImageUrl } from '@/utils/backendImageUrl';
 
 
 export default function AboutUs() {
@@ -27,7 +28,7 @@ export default function AboutUs() {
                         .filter((item) => item.status)
                         .sort((a, b) => Number(a.order) - Number(b.order))
                 );
-                setImagePath(result._image_path || '');
+                setImagePath(normalizeBackendImageUrl(result._image_path || `${getBackendOrigin()}/uploads/whychooseus`));
             })
             .catch(() => {
                 setWhyChooseUs([]);
@@ -75,7 +76,7 @@ export default function AboutUs() {
                             <div key={item._id} className="flex-1 text-center">
                                 {item.image && (
                                     <img
-                                        src={`${imagePath}/${item.image}`}
+                                        src={getBackendImageUrl(item.image, imagePath)}
                                         alt={item.name}
                                         className={`mx-auto mb-5 object-contain ${Number(item.order) === 3 ? 'w-80 h-100' : 'w-22 h-22'}`}
                                     />

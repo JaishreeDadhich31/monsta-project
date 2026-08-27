@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { use, useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 import { products } from '../../data/products'
+import { getBackendImageUrl, getBackendOrigin, normalizeBackendImageUrl } from '@/utils/backendImageUrl'
 
 const productInformation = {
   'isaac-chest-of-drawer': {
@@ -80,7 +81,7 @@ export default function ProductDetailsPage({ params }) {
           return map
         }, {})
 
-        const imageBaseUrl = productResult._image_path || 'https://monsta-backend-kn4h.onrender.com/uploads/products'
+        const imageBaseUrl = normalizeBackendImageUrl(productResult._image_path || `${getBackendOrigin()}/uploads/products`)
         const toProductCard = (record) => {
           const categoryRecord = record.sub_sub_category_id || record.sub_category_id || record.parent_category_id
           const colorName = record.color_id?.name || record.color || (typeof record.color_id === 'string' ? colorLookup[record.color_id] || record.color_id : '')
@@ -88,10 +89,10 @@ export default function ProductDetailsPage({ params }) {
 
           return {
             id: record._id,
-            image: record.image ? `${imageBaseUrl}/${record.image}` : '/image/logo.png',
+            image: record.image ? getBackendImageUrl(record.image, imageBaseUrl) : '/image/logo.png',
             images: [record.image, ...(record.images || [])]
               .filter(Boolean)
-              .map((image) => `${imageBaseUrl}/${image}`),
+              .map((image) => getBackendImageUrl(image, imageBaseUrl)),
             title: categoryRecord?.name || '',
             category: record.name,
             relatedCategoryId: typeof categoryRecord === 'string' ? categoryRecord : categoryRecord?._id,

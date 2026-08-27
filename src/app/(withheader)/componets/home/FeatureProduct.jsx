@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react'
 import ProductCart from '../common/ProductCart'
-// Static product data is retained for reference. Home tabs now use the admin product API.
-// import { products } from '../../data/products'
+import { getBackendImageUrl, getBackendOrigin, normalizeBackendImageUrl } from '@/utils/backendImageUrl'
+
 
 export default function FeatureProduct() {
 
@@ -37,7 +37,7 @@ export default function FeatureProduct() {
                 })
                 const result = await response.json()
                 setProducts((result._data || []).filter((product) => product.status))
-                setImagePath(result._image_path || '')
+                setImagePath(normalizeBackendImageUrl(result._image_path || `${getBackendOrigin()}/uploads/products`))
             } catch {
                 setProducts([])
                 setImagePath('')
@@ -52,7 +52,7 @@ export default function FeatureProduct() {
     const toCardProduct = (product) => ({
         id: product._id,
         image: product.image
-            ? `${imagePath || 'https://monsta-backend-kn4h.onrender.com/uploads/products'}/${product.image}`
+            ? getBackendImageUrl(product.image, imagePath || `${getBackendOrigin()}/uploads/products`)
             : '/image/logo.png',
         category: product.sub_sub_category_id?.name || product.sub_category_id?.name || product.parent_category_id?.name || '',
         title: product.name,

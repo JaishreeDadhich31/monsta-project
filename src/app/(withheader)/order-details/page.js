@@ -4,6 +4,7 @@ import axios from "axios";
 import Cookies from "js-cookie";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import { getBackendImageUrl, getBackendOrigin } from '@/utils/backendImageUrl';
 
 export default function OrderDetails() {
     return (
@@ -91,9 +92,7 @@ function OrderDetailsContent() {
                         >
 
                             <img
-                                src={product.image?.startsWith('http')
-                                    ? product.image
-                                    : `https://monsta-backend-kn4h.onrender.com/uploads/products/${product.image}`}
+                                src={getBackendImageUrl(product.image, `${getBackendOrigin()}/uploads/products`)}
                                 alt={product.title}
                                 className="w-32 h-32 object-cover rounded-lg border"
                             />

@@ -5,6 +5,7 @@ import SlideBar from '../category/[...slug]/SlideBar'
 import ProductCart from '../componets/common/ProductCart'
 import { products } from '../data/products'
 import { filterProducts } from '../data/productFilters'
+import { getBackendImageUrl, getBackendOrigin, normalizeBackendImageUrl } from '@/utils/backendImageUrl'
 
 export default function OnlineStore() {
   const productsPerPage = 9
@@ -76,7 +77,7 @@ export default function OnlineStore() {
           .filter((color) => color.status && !hiddenFilterColors.has(String(color.name).trim().toLowerCase()))
           .map((color) => color.name)
           .filter(Boolean))
-        const imageBaseUrl = productResult._image_path || 'https://monsta-backend-kn4h.onrender.com/uploads/products'
+        const imageBaseUrl = normalizeBackendImageUrl(productResult._image_path || `${getBackendOrigin()}/uploads/products`)
         const remoteProducts = (productResult._data || [])
           .filter((product) => product.status)
           .map((product) => {
@@ -84,7 +85,7 @@ export default function OnlineStore() {
 
             return {
               id: product._id,
-              image: product.image ? `${imageBaseUrl}/${product.image}` : '/image/logo.png',
+              image: product.image ? getBackendImageUrl(product.image, imageBaseUrl) : '/image/logo.png',
               title: category?.name || '',
               category: product.name,
               filterCategories: [

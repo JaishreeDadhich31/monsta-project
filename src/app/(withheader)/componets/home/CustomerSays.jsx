@@ -4,6 +4,7 @@ import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { FaStar } from "react-icons/fa";
 import { toast } from 'react-toastify';
+import { getBackendImageUrl, getBackendOrigin, normalizeBackendImageUrl } from '@/utils/backendImageUrl';
 
 export default function CustomerSays({ showNewsletter = true }) {
   const [email, setEmail] = useState('');
@@ -26,7 +27,7 @@ export default function CustomerSays({ showNewsletter = true }) {
       .then((response) => response.json())
       .then((result) => {
         setTestimonials((result._data || []).filter((testimonial) => testimonial.status));
-        setImagePath(result._image_path || '');
+        setImagePath(normalizeBackendImageUrl(result._image_path || `${getBackendOrigin()}/uploads/testimonial`));
       })
       .catch(() => {
         setTestimonials([]);
@@ -87,7 +88,7 @@ export default function CustomerSays({ showNewsletter = true }) {
           <div className='text-center pt-10'>
             <div>
               <img
-                src={activeTestimonial.image ? `${imagePath}/${activeTestimonial.image}` : '/image/person.jpg'}
+                src={activeTestimonial.image ? getBackendImageUrl(activeTestimonial.image, imagePath) : '/image/person.jpg'}
                 alt={activeTestimonial.name}
                 className='m-auto h-[90px] w-[90px] rounded-full object-cover'
               />
